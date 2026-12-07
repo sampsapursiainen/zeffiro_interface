@@ -15,7 +15,7 @@ function [m, P, K, D] = kf_sL_update(m,P,y,H,R)
     P_sqrtm = Vr(:,1:RNK) * diag(sqrt(Sr(1:RNK))) * Ur(:,1:RNK)';
     B = H * P_sqrtm;
     G = B' / (B * B' + R);
-    w_t = 1 ./ sum(G.' .* B, 1)';
+    w_t = 1 ./ sqrt(sum(G.' .* B, 1))';
     D = w_t .* SIR;
     end
     % kf_update is the update step of kalman filter
